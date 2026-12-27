@@ -6,7 +6,7 @@
 
 # Component settings
 COMPONENT := wapcaplet
-COMPONENT_VERSION := 0.4.3
+COMPONENT_VERSION := 0.4.4
 # Default to a static library
 COMPONENT_TYPE ?= lib-static
 
