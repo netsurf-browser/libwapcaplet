@@ -5,3 +5,13 @@ on: [push]
 jobs:
   build:
     uses: netsurf-browser/ci-tools/.github/workflows/library-build.yaml@master
+
+  # Publish the source tarball for release tags, if everything built.
+  source-release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/release/')
+    permissions:
+      contents: write
+    uses: netsurf-browser/ci-tools/.github/workflows/source-release.yaml@master
+    with:
+      tag: ${{ github.ref_name }}

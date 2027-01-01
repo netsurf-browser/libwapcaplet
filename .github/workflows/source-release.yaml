@@ -1,0 +1,25 @@
+# Make the source release for an existing release tag, by hand.
+#
+# New release tags are handled by the "Build" workflow.
+
+name: "Source Release"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag, e.g. release/1.2.3.
+        required: true
+      publish:
+        description: Publish it (otherwise only a workflow artifact is made).
+        type: boolean
+        default: false
+
+jobs:
+  source-release:
+    permissions:
+      contents: write
+    uses: netsurf-browser/ci-tools/.github/workflows/source-release.yaml@master
+    with:
+      tag: ${{ inputs.tag }}
+      publish: ${{ inputs.publish }}
